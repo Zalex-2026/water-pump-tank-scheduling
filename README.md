@@ -1,2 +1,25 @@
-# water-pump-tank-scheduling
-Small learning project: EPANET and Python models of a pump-tank system, testing a daytime pump schedule under uncertain demand.
+# Pump-tank scheduling under demand uncertainty
+
+A small learning project built to prepare for research on water-energy flexibility in urban water systems.
+
+## Question
+Can a pump schedule that follows daytime (solar) hours keep a storage tank within its limits when demand is uncertain?
+
+## Method
+- EPANET 2.2 model: reservoir, pump, tank (limits 0.5 to 5 m) and a demand node with a daily pattern.
+- Python model of the same tank, run in Google Colab: 200 random demand runs, with demand varying by about 15%.
+- Search over pump start and end hours, plus a simple feedback rule.
+
+## Results
+- Fixed schedule 8:00 to 17:00 in EPANET: tank level stayed between about 1.3 and 3.1 m over 24 hours.
+- Best fixed schedule under uncertain demand: 7:00 to 15:00, but about 12% of runs still broke a limit.
+- Feedback rule: to be added.
+
+## Limits
+This is a simplified single-tank model, not a real network. It is a first step towards model predictive control and optimisation under uncertainty.
+
+## Files
+- pump_tank_uncertainty.ipynb: Python notebook (open in Colab)
+- UDG1_pump_tank_v2.net: EPANET model
+
+Author: Alemayehu Tadesse Deyasso
