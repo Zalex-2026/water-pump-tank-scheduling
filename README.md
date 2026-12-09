@@ -13,7 +13,8 @@ Can a pump schedule that follows daytime (solar) hours keep a storage tank withi
 ## Results
 - Fixed schedule 8:00 to 17:00 in EPANET: tank level stayed between about 1.3 and 3.1 m over 24 hours.
 - Best fixed schedule under uncertain demand: 7:00 to 15:00, but about 12% of runs still broke a limit.
-- Feedback rule (pump on below a low level, off above a high level): 0% of 200 runs broke a limit for all nine low/high combinations tested, using about 7 to 9 pump hours per day.
+- Feedback rule (pump on below a low level, off above a high level): 0% of 200 runs broke a limit for all nine low/high combinations tested, using about 7 to 9 pump hours per day.![EPANET tank level](epanet_tank_level.png)
+![Feedback rule results](colab_feedback_results.jpg)
 
 ![EPANET tank level](epanet_tank_level.png)
 ![Feedback rule results](colab_feedback_results.jpg)
