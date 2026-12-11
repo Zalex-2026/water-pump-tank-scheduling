@@ -27,7 +27,28 @@ Can a pump schedule that follows daytime (solar) hours keep a storage tank withi
 ## Stage 2: Solar control rule, stress-tested (`pump_tank_solar_rule.ipynb`)
 
 Stage 1 showed the feedback rule works under normal demand. Stage 2 asks whether it still holds with a smaller tank (12 m diameter), higher and more uncertain demand, and longer horizons, and how much pumping stays in solar hours.
+## Stage 3: Optimisation and model predictive control (`pump_tank_optimisation_mpc.ipynb`)
 
+Stages 1–2 used simple level rules. Stage 3 asks whether optimisation and model predictive control (MPC) can do better when grid energy has a cost and solar energy is free.
+
+**Method**
+- Mixed-integer linear programme (SciPy `milp`, HiGHS) choosing hourly pump on/off to minimise grid energy cost and pump starts, with the tank kept in a 0.8–4.7 m safe band.
+- Three strategies compared under normal and stressed demand (3-day runs): the Stage 2 rule (1.4/4.0), the optimal schedule applied blind (open loop), and MPC that re-optimises every hour from the measured level.
+
+**Results**
+
+| Strategy | Failures (normal / stress) | Grid kWh/day | Pump starts/day |
+|---|---|---|---|
+| Rule 1.4/4.0 | 0% / 0% | 9.4 / 14.3 | 4.1 / 4.9 |
+| Optimal schedule (open loop) | 89% / 94% | 10.0 / 10.0 | 3.0 / 3.0 |
+| MPC (24 h horizon) | 0% / 0% | 10.6 / 16.2 | 2.9 / 3.4 |
+
+**Findings**
+- A schedule that is optimal for forecast demand fails under uncertainty; feedback is essential.
+- MPC matched the rule's reliability and cut pump starts by ~30% (less pump wear), but used ~13% more grid energy, because it plans with a fixed nominal demand forecast and a terminal level target.
+- Next steps: demand forecasting inside MPC, stochastic/robust MPC over demand scenarios, an explicit energy-versus-starts trade-off, real PV output, and multi-tank networks in EPANET.
+
+*Note: pump flow, base demand and sun window in this notebook are illustrative values; results show the method and relative behaviour of the strategies.*
 **Method:** Monte Carlo simulation, 1000 runs per scenario, 30-day horizon. Stress case: demand 20% higher on average (SD 0.20). Failure = tank level below 0.5 m or above 5.0 m at any time.
 
 **Final rule:** emergency level 1.4 m, high level 4.0 m.
@@ -60,3 +81,4 @@ Stage 1 showed the feedback rule works under normal demand. Stage 2 asks whether
 | `colab_tank_uncertainty_13pct.png` | Tank level under uncertain demand (13% case) |
 | `colab_tank_uncertainty_24pct.png` | Tank level under uncertain demand (24% case) |
 | `colab_tank_uncertainty_ranked.png` | Schedules ranked highest to lowest |
+| `pump_tank_optimisation_mpc.ipynb` | Stage 3: optimisation and MPC |
