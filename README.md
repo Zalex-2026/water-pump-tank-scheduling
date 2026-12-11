@@ -18,6 +18,9 @@ Can a pump schedule that follows daytime (solar) hours keep a storage tank withi
 - Feedback rule (pump on below a low level, off above a high level): 0% of 200 runs broke a limit for all nine low/high combinations tested, using about 7 to 9 pump hours per day.
 
 ![EPANET tank level](epanet_tank_level.png)
+![Uncertainty, 13% case](colab_tank_uncertainty_13pct.png)
+![Uncertainty, 24% case](colab_tank_uncertainty_24pct.png)
+![Schedules ranked](colab_tank_uncertainty_ranked.png)
 ![Fixed schedule results](colab_schedule_results.png)
 ![Feedback rule results](colab_feedback_results.png)
 
