@@ -51,3 +51,9 @@ Stage 1 showed the feedback rule works under normal demand. Stage 2 asks whether
 | `pump_tank_uncertainty.ipynb` | Stage 1: schedules and feedback rule |
 | `pump_tank_solar_rule.ipynb` | Stage 2: solar rule stress tests |
 | `pump_tank_final_rule.xlsx` | Stage 2 results table |
+| `epanet_tank_level.png` | EPANET tank level, fixed 8:00–17:00 schedule |
+| `colab_schedule_results.png` | Fixed-schedule search under uncertain demand |
+| `colab_feedback_results.png` | Feedback rule results |
+| `colab_tank_uncertainty_13pct.png` | Tank level under uncertain demand (13% case) |
+| `colab_tank_uncertainty_24pct.png` | Tank level under uncertain demand (24% case) |
+| `colab_tank_uncertainty_ranked.png` | Schedules ranked highest to lowest |
